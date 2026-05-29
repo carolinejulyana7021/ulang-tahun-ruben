@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ruben Hutagalung 🌊💙</title>
+    
+    <!-- Font Google untuk teks unik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Ikon FontAwesome (Tombol Paus, Penyu, Jangkar) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- SweetAlert2 untuk Notifikasi Pesan Manis -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Canvas Confetti untuk efek ledakan perayaan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --deep-sea: #002b49;
+            --ocean-blue: #005f73;
+            --aqua: #0a9396;
+            --light-aqua: #94d2bd;
+            --sand: #e9d8a6;
+            --coral: #ee9b00;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #005f73 0%, #002b49 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animasi Buih Laut di Latar Belakang */
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            bottom: -100px;
+            animation: rise 12s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            0% { bottom: -100px; transform: translateX(0) scale(1); opacity: 0.3; }
+            50% { transform: translateX(50px) scale(1.2); opacity: 0.6; }
+            100% { bottom: 110vh; transform: translateX(-50px) scale(0.8); opacity: 0; }
+        }
+
+        /* Container Kotak Dashboard */
+        .dashboard-card {
+            width: 90%;
+            max-width: 1100px;
+            background: rgba(0, 35, 51, 0.75);
+            border: 4px dashed var(--light-aqua);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            position: relative;
+            text-align: center;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in-out forwards;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Teks & Typography */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 3px 3px 0px var(--ocean-blue);
+            margin-bottom: 20px;
+        }
+        h2 { font-size: 1.8rem; margin-bottom: 25px; color: var(--light-aqua); font-weight: 600; }
+        p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; max-width: 700px; }
+
+        .scrapbook-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--sand);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            margin-bottom: 15px;
+        }
+
+        /* Input Form */
+        input[type="text"], input[type="number"] {
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            border: 3px solid var(--light-aqua);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--deep-sea);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 25px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        input:focus { border-color: var(--coral); box-shadow: 0 0 15px var(--light-aqua); }
+
+        /* Tombol Binatang Laut */
+        .button-group { display: flex; gap: 25px; margin-top: 20px; z-index: 20; }
+        .marine-btn {
+            background: var(--ocean-blue);
+            color: white;
+            border: 2px solid var(--light-aqua);
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .marine-btn:hover { background: var(--aqua); transform: scale(1.08) translateY(-2px); box-shadow: 0 8px 20px var(--light-aqua); }
+        .marine-btn i { font-size: 1.4rem; }
+        .btn-back { background: #457b9d; }
+
+        /* Bingkai Foto - Terkunci 25cm x 20cm */
+        .photo-container {
+            width: 25cm;
+            height: 20cm;
+            max-width: 90vw; /* Pengaman agar tidak melebihi layar jika dibuka di HP */
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transform: rotate(-1deg);
+            margin: 20px auto;
+            transition: 0.3s;
+            border: 3px solid var(--light-aqua);
+        }
+        .photo-container:hover { transform: rotate(0deg) scale(1.02); }
+        .photo-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+
+        /* Latar Belakang Scrapbook Dalam Card */
+        .scrapbook-view {
+            background: rgba(0, 48, 73, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            border: 2px dashed var(--sand);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        /* Desain Mini Kalender */
+        .calendar-box {
+            background: #fff;
+            color: #333;
+            padding: 15px;
+            border-radius: 15px;
+            width: 280px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            margin: 15px auto;
+        }
+        .calendar-header {
+            font-weight: bold; color: var(--deep-sea);
+            border-bottom: 2px solid #eee; padding-bottom: 5px; margin-bottom: 8px; font-size: 1.1rem;
+        }
+        .calendar-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-size: 0.85rem; text-align: center;
+        }
+        .calendar-grid span { padding: 3px; display: flex; align-items: center; justify-content: center; }
+        .day-name { font-weight: 600; color: #777; }
+        
+        .circled-date {
+            background: #ff4d6d;
+            color: white !important;
+            border-radius: 50%;
+            font-weight: bold;
+            box-shadow: 0 0 8px #ff4d6d;
+            width: 26px; height: 26px;
+            margin: auto;
+        }
+
+        /* Tombol Play/Pause Musik Melayang */
+        .audio-pill {
+            position: fixed; bottom: 20px; right: 20px;
+            background: rgba(0, 95, 115, 0.8);
+            border: 2px solid var(--light-aqua);
+            padding: 10px 20px; border-radius: 30px;
+            z-index: 100; display: flex; align-items: center; gap: 10px;
+            backdrop-filter: blur(5px);
+        }
+        .audio-pill button { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Taruh file in_case_you_didnt_know.mp3 di folder yang sama di VSCode kamu -->
+    <audio id="bgMusic" loop>
+        <source src="in_case_you_didnt_know.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-pill">
+        <i class="fa-solid fa-music text-white animate-spin"></i>
+        <button onclick="toggleMusic()">Play/Pause Musik 🎵</button>
+    </div>
+
+    <!-- Container untuk Efek Gelembung -->
+    <div id="bubble-container"></div>
+
+    <div class="dashboard-card">
+
+        <!-- SLIDE AWAL MULAI -->
+        <div class="slide active" id="slide0">
+            <h1>Halo Sayangku! 🐻❤️</h1>
+            <p>Aku punyaaa kejutan terbaik di hari kelahiran buat ayang yang paling spesial 💕? 🌊🐳</p>
+            <div class="button-group">
+                <button class="marine-btn" onclick="startAdventure()">
+                    Mulai Menyelam <i class="fa-solid fa-anchor"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 1 -->
+        <div class="slide" id="slide1">
+            <h2>Slide 1: Kenalan Dulu Dong 🐳</h2>
+            <p>Berikan nama lengkap kamu ganteng: 🐻❤️💐🍫</p>
+            <input type="text" id="ans1" placeholder="Nama lengkap kamu...">
+            <div class="button-group">
+                <button class="marine-btn" onclick="verifyPassword(1, 'Ruben Hutagalung')">
+                    Lanjut <i class="fa-solid fa-whale"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide" id="slide2">
+            <h2>Slide 2: Panggilan Sayang 🐙</h2>
+            <p>Nama Panggilan sayang dari aku apa hayoo? (Harus ada emojinya yaa! 🐻❤️💐🍫)</p>
+            <input type="text" id="ans2" placeholder="Ketik jawabanmu...">
+            <div class="button-group">
+                <button class="marine-btn btn-back" onclick="goToSlide(1)">
+                    <i class="fa-solid fa-turtle"></i> Back
+                </button>
+                <button class="marine-btn" onclick="verifyPassword(2, 'Hasian❤️')">
+                    Next <i class="fa-solid fa-whale"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide" id="slide3">
+            <h2>Slide 3: Tambah Umur 🦀</h2>
+            <p>Hari ini, kamu ulang tahun yang keberapa nih sayang? 🐻❤️💐🍫</p>
+            <input type="number" id="ans3" placeholder="Ulang tahun ke...">
+            <div class="button-group">
+                <button class="marine-btn btn-back" onclick="goToSlide(2)">
+                    <i class="fa-solid fa-turtle"></i> Back
+                </button>
+                <button class="marine-btn" onclick="verifyPassword(3, '28')">
+                    Next <i class="fa-solid fa-whale"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide" id="slide4">
+            <h2>Slide 4: Hari Berharga Kita 🐚</h2>
+            <p>Sebutkan Tanggal Cantik Kita Berdua? (Format: DD Bulan YYYY) 🐻❤️💐🍫</p>
+            <input type="text" id="ans4" placeholder="Misal: 12 Juli 2004">
+            <div class="button-group">
+                <button class="marine-btn btn-back" onclick="goToSlide(3)">
+                    <i class="fa-solid fa-turtle"></i> Back
+                </button>
+                <button class="marine-btn" onclick="verifyPassword(4, '11 Agustus 2019')">
+                    Next <i class="fa-solid fa-whale"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide" id="slide5">
+            <h2>Slide 5: Pintu Gerbang Kejutan 🦑</h2>
+            <h1>Udah gak sabar yaa pengen liat? 🥺👉👈</h1>
+            <p>Klik tombol paus di bawah untuk membuka hadiah utamamu! 🐻❤️💐🍫</p>
+            <div class="button-group">
+                <button class="marine-btn btn-back" onclick="goToSlide(4)">
+                    <i class="fa-solid fa-turtle"></i> Back
+                </button>
+                <button class="marine-btn" onclick="unlockBirthdayReveal()">
+                    BUKA SEKARANG 🎉 <i class="fa-solid fa-whale"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: KARTU ULANG TAHUN -->
+        <div class="slide" id="slide6">
+            <div class="scrapbook-view">
+                <h1 style="font-family: 'Pacifico', cursive; font-size: 2.8rem; color: #fff; text-shadow: 3px 3px 0px #005f73; margin-bottom: 20px;">HAPPY BIRTHDAY RUBEN HUTAGALUNG 🎉🎂</h1>
+                <div class="photo-container">
+                    <!-- Taruh foto_ruben.jpg di dalam folder VSCode kamu -->
+                    <img src="foto_ruben.jpg" onerror="this.src='c:\Users\WILLIAM JONATHAN\Downloads\foto_ruben.jpg'" alt="Foto Ruben">
+                </div>
+                <p>Kamu adalah ombak paling menenangkan di hidupku. Selamat berulang tahun ya sayang! 🐻❤️💐🍫</p>
+                <div class="button-group">
+                    <button class="marine-btn btn-back" onclick="goToSlide(5)">
+                        <i class="fa-solid fa-turtle"></i> Back
+                    </button>
+                    <button class="marine-btn" onclick="goToSlide(7)">
+                        Baca Wish Dari Aku 💌 <i class="fa-solid fa-whale"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: WISH -->
+        <div class="slide" id="slide7">
+            <h1 class="scrapbook-title">My Deepest Wishes 🌊✨</h1>
+            <p style="font-size: 1.2rem; max-width: 750px;">
+                Selamat ulang tahun, sayangku. ❤️
+Terima kasih karena sudah terlahir ke dunia ini dan bertahan sejauh ini. Aku tahu tidak semua perjalanan yang kamu lalui mudah, tetapi kamu berhasil melewatinya dengan kuat. Aku bangga padamu atas semua usaha, perjuangan, dan keteguhan hatimu. 🐻❤️💐🍫
+            </p>
+            <div class="button-group">
+                <button class="marine-btn btn-back" onclick="goToSlide(6)">
+                    <i class="fa-solid fa-turtle"></i> Back
+                </button>
+                <button class="marine-btn" onclick="goToSlide(8)">
+                    Lanjut 💕 <i class="fa-solid fa-whale"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: ROMANTIC PAGE -->
+        <div class="slide" id="slide8">
+            <h1 class="scrapbook-title">In Case You Didn't Know... 🐻🎵</h1>
+            <p style="font-style: italic; font-size: 1.3rem;">
+                "Baby, I'm crazy 'bout you. And I would be lying if I said that I could live this life without you..."
+            </p>
+            <p>
+                Setiap hari bersamamu adalah berkah luar biasa. Kamu adalah kompas yang menuntun hatiku pulang. Love you to the ocean floor and back! 🐙💙
+            </p>
+            <div class="button-group">
+                <button class="marine-btn btn-back" onclick="goToSlide(7)">
+                    <i class="fa-solid fa-turtle"></i> Back
+                </button>
+                <button class="marine-btn" onclick="goToSlide(9)">
+                    Buka Scrapbook 📸 <i class="fa-solid fa-whale"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: SCRAPBOOK FOTO 1 -->
+        <div class="slide" id="slide9">
+            <div class="scrapbook-view">
+                <h1 class="scrapbook-title">Memories Us 🐳🌊</h1>
+                <p>Kenangan indah lembaran pertama kita berdua 🐚</p>
+                <div class="photo-container">
+                    <img src="foto1.jpg" onerror="this.src='c:\Users\WILLIAM JONATHAN\Downloads\foto1.jpg'" alt="Memory 1">
+                </div>
+                <div class="button-group">
+                    <button class="marine-btn btn-back" onclick="goToSlide(8)">
+                        <i class="fa-solid fa-turtle"></i> Back
+                    </button>
+                    <button class="marine-btn" onclick="goToSlide(10)">
+                        Lembar Selanjutnya 📖 <i class="fa-solid fa-whale"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: SCRAPBOOK FOTO 2 -->
+        <div class="slide" id="slide10">
+            <div class="scrapbook-view">
+                <h1 class="scrapbook-title">Memories Us 🐙🦑</h1>
+                <p>Setiap tawa dan senyumanmu terukir abadi di sini ❤️</p>
+                <div class="photo-container">
+                    <img src="foto2.jpg" onerror="this.src='c:\Users\WILLIAM JONATHAN\Downloads\foto2.jpg'" alt="Memory 2">
+                </div>
+                <div class="button-group">
+                    <button class="marine-btn btn-back" onclick="goToSlide(9)">
+                        <i class="fa-solid fa-turtle"></i> Back
+                    </button>
+                    <button class="marine-btn" onclick="goToSlide(11)">
+                        Lembar Selanjutnya 📖 <i class="fa-solid fa-whale"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: SCRAPBOOK FOTO 3 -->
+        <div class="slide" id="slide11">
+            <div class="scrapbook-view">
+                <h1 class="scrapbook-title">Memories Us 🐚🦀</h1>
+                <p>Menjelajahi dunia bersamamu adalah petualangan terbaikku!</p>
+                <div class="photo-container">
+                    <img src="foto3.jpg" onerror="this.src='c:\Users\WILLIAM JONATHAN\Downloads\foto3.jpg'" alt="Memory 3">
+                </div>
+                <div class="button-group">
+                    <button class="marine-btn btn-back" onclick="goToSlide(10)">
+                        <i class="fa-solid fa-turtle"></i> Back
+                    </button>
+                    <button class="marine-btn" onclick="goToSlide(12)">
+                        Lembar Selanjutnya 📖 <i class="fa-solid fa-whale"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: SCRAPBOOK FOTO 4 -->
+        <div class="slide" id="slide12">
+            <div class="scrapbook-view">
+                <h1 class="scrapbook-title">Memories Us 🐟🐡</h1>
+                <p>Bagian terindah dari hariku adalah saat bersamamu.</p>
+                <div class="photo-container">
+                    <img src="foto4.jpg" onerror="this.src='c:\Users\WILLIAM JONATHAN\Downloads\foto4.jpg'" alt="Memory 4">
+                </div>
+                <div class="button-group">
+                    <button class="marine-btn btn-back" onclick="goToSlide(11)">
+                        <i class="fa-solid fa-turtle"></i> Back
+                    </button>
+                    <button class="marine-btn" onclick="goToSlide(13)">
+                        Lihat Kalender Lahir 📖 <i class="fa-solid fa-whale"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: SCRAPBOOK FOTO 5 & MINI CALENDAR -->
+        <div class="slide" id="slide13">
+            <div class="scrapbook-view">
+                <h1 class="scrapbook-title">Memories Us & The Special Date 📅🌊</h1>
+                <p>Foto kelima dan Tanggal Paling Berharga 🐻❤️</p>
+                
+                <div class="photo-container">
+                    <img src="foto5.jpg" onerror="this.src='c:\Users\WILLIAM JONATHAN\Downloads\foto5.jpg'" alt="Memory 5">
+                </div>
+
+                <!-- Mini Kalender 29 Mei 1998 (Dibulatkan) -->
+                <div class="calendar-box">
+                    <div class="calendar-header"> Mei 1998 🐚</div>
+                    <div class="calendar-grid">
+                        <span class="day-name">M</span><span class="day-name">S</span><span class="day-name">S</span><span class="day-name">R</span><span class="day-name">K</span><span class="day-name">J</span><span class="day-name">S</span>
+                        <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
+                        <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                        <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+                        <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+                        <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span class="circled-date">29</span><span>30</span>
+                        <span>31</span>
+                    </div>
+                </div>
+                <p style="font-weight: 600; color: var(--sand);">Hari Lahir Gantengku: 29 Mei 1998 ❤️</p>
+
+                <!-- Custom Mini Calendar for Jadian 11 Agustus 2019 -->
+                <div class="calendar-box">
+                    <div class="calendar-header"> Agustus 2019 🐳</div>
+                    <div class="calendar-grid">
+                        <span class="day-name">M</span><span class="day-name">S</span><span class="day-name">S</span><span class="day-name">R</span><span class="day-name">K</span><span class="day-name">J</span><span class="day-name">S</span>
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
+                        <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                        <span class="circled-date">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+                        <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+                        <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+                    </div>
+                </div>
+                <p style="font-weight: 600; color: var(--sand);">Tanggal Jadian Kita: 11 Agustus 2019 ❤️</p>
+
+                <div class="button-group" style="margin-top: 25px;">
+                    <button class="marine-btn btn-back" onclick="goToSlide(12)">
+                        <i class="fa-solid fa-turtle"></i> Back
+                    </button>
+                    <button class="marine-btn" onclick="finishCelebration()">
+                        Selesai 💖 <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Membuat animasi gelembung laut
+        const container = document.getElementById('bubble-container');
+        for (let i = 0; i < 20; i++) {
+            let bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            let size = Math.random() * 35 + 10;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}vw`;
+            bubble.style.animationDelay = `${Math.random() * 8}s`;
+            bubble.style.animationDuration = `${Math.random() * 6 + 6}s`;
+            container.appendChild(bubble);
+        }
+
+        // Kumpulan kata romantis jika password salah
+        const sweetWrongMessages = [
+            "Duh sayang... Masukin yang bener dong gantengku, diinget-inget lagi pelan-pelan yaa... 🐻❤️💐🍫",
+            "Sayangku Ruben, masa jawaban ini salah sih? Sini aku peluk dulu biar inget yuk! 🐻❤️💐🍫",
+            "Eitss salah manis! Coba dipikirin lagi sambil bayangin senyum aku biar bener hihi... 🐻❤️💐🍫",
+            "Ayo bunderan hatiku, ketik jawaban yang bener yaa biar paus di laut ikut seneng! 🐻❤️💐🍫"
+        ];
+
+        function startAdventure() {
+            document.getElementById('bgMusic').play();
+            goToSlide(1);
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) { music.play(); } else { music.pause(); }
+        }
+
+        function goToSlide(slideNum) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide${slideNum}`).classList.add('active');
+        }
+
+        function verifyPassword(slideNum, correctAnswer) {
+            const inputVal = document.getElementById(`ans${slideNum}`).value.trim();
+
+            // Pengecekan khusus untuk emoji di slide 2
+            if (slideNum === 2) {
+                if (inputVal === correctAnswer) {
+                    goToSlide(3);
+                    return;
+                } else if (inputVal.toLowerCase() === "hasian") {
+                    Swal.fire({
+                        title: "Hayoo inget! 🐻❤️💐🍫",
+                        text: "Hayoo inget harus ada emojinya (❤️) sayang, jangan lupaa biar sweet! ❤️",
+                        icon: "warning",
+                        confirmButtonText: "Coba Lagi Sayang",
+                        confirmButtonColor: "#0a9396"
+                    });
+                    return;
+                }
+            }
+
+            // Pengecekan password standar
+            if (inputVal.toLowerCase() === correctAnswer.toLowerCase()) {
+                goToSlide(slideNum + 1);
+            } else {
+                const randomMsg = sweetWrongMessages[Math.floor(Math.random() * sweetWrongMessages.length)];
+                Swal.fire({
+                    title: "Masukkan yang bener yaa... 🥰",
+                    text: randomMsg,
+                    icon: "error",
+                    confirmButtonText: "Coba Lagi Sayang 🐻",
+                    confirmButtonColor: "#005f73"
+                });
+            }
+        }
+
+        function unlockBirthdayReveal() {
+            goToSlide(6);
+            // Menembakkan animasi Confetti Laut
+            var duration = 4 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4, angle: 60, spread: 55, origin: { x: 0 },
+                    colors: ['#005f73', '#0a9396', '#94d2bd', '#ff4d6d']
+                });
+                confetti({
+                    particleCount: 4, angle: 120, spread: 55, origin: { x: 1 },
+                    colors: ['#005f73', '#0a9396', '#94d2bd', '#ff4d6d']
+                });
+
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+
+        function finishCelebration() {
+            Swal.fire({
+                title: "I Love You More, Ruben Hutagalung! 🐻❤️",
+                text: "Semoga suka sama kado dashboard interaktif tema lautan dari aku yaa sayang! Berhasil mengarungi samudera cinta kita! 🌊🐳",
+                icon: "success",
+                confirmButtonText: "Love You Too! 🥰",
+                confirmButtonColor: "#ff4d6d"
+            });
+        }
+    </script>
+</body>
+</html>
